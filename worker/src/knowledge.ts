@@ -36,7 +36,8 @@ export const KNOWLEDGE = [
   bullet(
     projects.map(
       (p) =>
-        `${p.name} (${p.kind}${p.href ? `, ${p.href}` : ""}): ${p.description} Tech: ${p.tags.join(", ")}.`,
+        `${p.name} (${p.kind}${p.href ? `, ${p.href}` : ""}): ${p.description} Tech: ${p.tags.join(", ")}.` +
+        (p.links ? ` Live examples: ${p.links.map((l) => l.href).join(", ")}.` : ""),
     ),
   ),
   `Other selected websites: ${websites.join(", ")}.`,

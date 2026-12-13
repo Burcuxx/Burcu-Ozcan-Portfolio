@@ -19,7 +19,7 @@ export const faq: { question: string; answer: string }[] = [
       "• ATS CV Checker: https://burcuxx.github.io/ats-checker/",
       "• Maximum: https://www.maximum.com.tr/",
       "• Monster Notebook: https://www.monsternotebook.de/",
-      "She also built the frontends of newbalance.com.tr, ukinox.com.tr and konyalisaat.com.tr, among others.",
+      "She also built the frontends of e-commerce sites such as ipekyol.com.tr, newbalance.com.tr and sporthink.com.tr.",
     ].join("\n"),
   },
   {
@@ -55,7 +55,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Does she have e-commerce experience?",
     answer:
-      "Yes, a lot. At Proj-e she built the frontend for 20+ projects, many of them mobile-first online stores built with pure JavaScript, Bootstrap and Sass on an ASP.NET and C# backend. She rendered product and order data with Razor and connected the frontend to REST APIs. At Innevera Interactive, e-commerce made up 60% of her projects. Her selected sites include newbalance.com.tr and monsternotebook.de.",
+      "Yes, a lot. At Proj-e she built the frontend for 20+ projects, many of them mobile-first online stores built with pure JavaScript, Bootstrap and Sass on an ASP.NET and C# backend. She rendered product and order data with Razor and connected the frontend to REST APIs. At Innevera Interactive, e-commerce made up 60% of her projects. Live examples include ipekyol.com.tr, newbalance.com.tr and sporthink.com.tr.",
   },
   {
     question: "How does she work with designers?",

@@ -179,6 +179,27 @@ export default function Home() {
                     </p>
                     <h3 className="mt-2 font-serif text-2xl text-rust">{p.name}</h3>
                     <p className="mt-3 flex-1 text-muted">{p.description}</p>
+                    {p.links && (
+                      <div className="mt-4">
+                        <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+                          Live examples
+                        </p>
+                        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                          {p.links.map((l) => (
+                            <li key={l.href}>
+                              <a
+                                href={l.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-accent underline-offset-4 hover:underline"
+                              >
+                                {l.label} ↗
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {p.tags.map((t) => (
                         <li

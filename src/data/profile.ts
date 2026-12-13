@@ -143,6 +143,8 @@ export type Project = {
   description: string;
   tags: string[];
   href?: string;
+  /** Live examples shown as links inside the card (for cards without a single href). */
+  links?: { label: string; href: string }[];
   /** Spans the full width of the project grid. */
   featured?: boolean;
 };
@@ -161,6 +163,11 @@ export const projects: Project[] = [
     description:
       "Mobile-first online stores built with pure JavaScript, Bootstrap and Sass on an ASP.NET and C# backend. I rendered product and order data with Razor syntax and connected the frontend to REST APIs.",
     tags: ["Vanilla JS", "Bootstrap", "Sass", "ASP.NET", "C#", "Razor", "REST API"],
+    links: [
+      { label: "ipekyol.com.tr", href: "https://www.ipekyol.com.tr/" },
+      { label: "newbalance.com.tr", href: "https://www.newbalance.com.tr/" },
+      { label: "sporthink.com.tr", href: "https://www.sporthink.com.tr/" },
+    ],
   },
   {
     name: "ATS CV Checker",
@@ -196,7 +203,6 @@ export const projects: Project[] = [
 ];
 
 export const websites = [
-  "newbalance.com.tr",
   "monsternotebook.de",
   "ukinox.com.tr",
   "hyplit.com",
