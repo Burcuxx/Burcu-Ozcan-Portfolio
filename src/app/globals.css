@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/*
+ * Palette taken from the CV: terracotta band, peach header, rust headings.
+ *
+ * Theme selection: with no saved choice the site follows the device setting
+ * (prefers-color-scheme). The theme toggle saves an explicit choice, which an inline
+ * script in <head> applies as <html data-theme="light|dark"> before the first paint.
+ */
+:root {
+  color-scheme: light dark;
+  --background: #fbf8f5;
+  --surface: #ffffff;
+  --peach: #f6e6d9;
+  --terracotta: #b5603b;
+  --on-terracotta: #ffffff;
+  --rust: #7a2e1a;
+  --accent: #b5552f;
+  --ring: #e0b49a;
+  --foreground: #2a211d;
+  --muted: #6b5a51;
+  --line: #e8d5c7;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* The dark palette, applied by the device setting or by an explicit choice. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #1c1512;
+    --surface: #261c18;
+    --peach: #2e211c;
+    --terracotta: #c8714b;
+    --on-terracotta: #1c1512;
+    --rust: #f0b394;
+    --accent: #e88a60;
+    --ring: #8a5a43;
+    --foreground: #f3e9e2;
+    --muted: #c4ad9f;
+    --line: #3d2d26;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1c1512;
+  --surface: #261c18;
+  --peach: #2e211c;
+  --terracotta: #c8714b;
+  --on-terracotta: #1c1512;
+  --rust: #f0b394;
+  --accent: #e88a60;
+  --ring: #8a5a43;
+  --foreground: #f3e9e2;
+  --muted: #c4ad9f;
+  --line: #3d2d26;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-peach: var(--peach);
+  --color-terracotta: var(--terracotta);
+  --color-on-terracotta: var(--on-terracotta);
+  --color-rust: var(--rust);
+  --color-accent: var(--accent);
+  --color-ring-photo: var(--ring);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-lexend);
+  --font-serif: var(--font-dm-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--ring);
+  color: var(--rust);
+}
+
+/* Theme toggle icons: decided in CSS so the right one shows before hydration. */
+.theme-icon-sun {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
+}
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+/* Short colour cross-fade while the theme is switched (class added by ThemeToggle). */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    fill 0.25s ease !important;
+}
+
+/* Chat greeting bubble entrance. */
+@keyframes chat-teaser {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Chat launcher: a slowly flowing gradient in the CV palette, a soft glow in its own colour
+ * and a light sheen that sweeps across every few seconds. Still for reduced motion.
+ */
+:root {
+  --cta-1: #b5603b;
+  --cta-2: #d98257;
+  --cta-3: #8f3f22;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cta-1: #c8714b;
+    --cta-2: #eb9a6f;
+    --cta-3: #a85634;
+  }
+}
+:root[data-theme="dark"] {
+  --cta-1: #c8714b;
+  --cta-2: #eb9a6f;
+  --cta-3: #a85634;
+}
+
+.chat-cta {
+  background: linear-gradient(115deg, var(--cta-1), var(--cta-2), var(--cta-3), var(--cta-1));
+  background-size: 300% 300%;
+  box-shadow:
+    0 10px 30px -8px color-mix(in srgb, var(--cta-1) 70%, transparent),
+    0 0 0 1px color-mix(in srgb, white 18%, transparent) inset;
+  animation: chat-cta-flow 8s ease-in-out infinite;
+}
+.chat-cta-sheen {
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: chat-cta-sheen 4.5s ease-in-out 1.5s infinite;
+}
+@keyframes chat-cta-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes chat-cta-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  35%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-cta,
+  .chat-cta-sheen {
+    animation: none;
+  }
+  .chat-cta-sheen {
+    display: none;
+  }
+}
