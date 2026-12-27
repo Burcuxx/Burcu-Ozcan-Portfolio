@@ -43,7 +43,6 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
   const [remaining, setRemaining] = useState<number | null>(null); // free-form questions left today
   const [limitReached, setLimitReached] = useState(false);
   const [showAll, setShowAll] = useState(false); // all suggested questions, not just the first few
-  const [opened, setOpened] = useState(false); // opened at least once: stop the attention pulse
   const [teaser, setTeaser] = useState(false); // small greeting bubble above the launcher
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -114,7 +113,6 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
 
   function openChat() {
     setOpen(true);
-    setOpened(true);
     hideTeaser();
   }
 
@@ -294,12 +292,6 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
         >
           <span className="chat-cta-sheen absolute inset-0" />
         </span>
-        {!opened && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 animate-ping rounded-full bg-terracotta/50 [animation-duration:2s] motion-reduce:hidden"
-          />
-        )}
         {open ? (
           <svg
             viewBox="0 0 24 24"
