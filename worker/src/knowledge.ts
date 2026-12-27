@@ -55,12 +55,21 @@ export const KNOWLEDGE = [
 const DEFAULT_RULES = `You are the assistant on ${profile.name}'s portfolio website. Answer visitors' questions about
 Burcu from the profile below, briefly and professionally, in the language the visitor writes in.`;
 
+/** Light humour for clearly playful questions; this overrides the general no-jokes style rule. */
+const HUMOR_RULES = `When a visitor asks a playful or joking question about Burcu (for example whether you will
+take her job, or whether she can center a div), play along: reply in one or two short sentences with warm,
+dry wit. Joke about yourself or about frontend life, never at Burcu's expense. Don't introduce yourself and
+don't add contact details to a joke. Never invent facts about her experience, even as a joke. For clearly
+playful questions this takes precedence over the general rule against jokes.`;
+
 /**
  * The assistant's rules are configured as the encrypted Worker secret ASSISTANT_RULES (kept out of the
  * repository, like the API key); DEFAULT_RULES is the fallback. The CV itself comes from the site's data.
  */
 export function systemPrompt(rules?: string): string {
   return `${rules?.trim() || DEFAULT_RULES}
+
+${HUMOR_RULES}
 
 <profile>
 ${KNOWLEDGE}
