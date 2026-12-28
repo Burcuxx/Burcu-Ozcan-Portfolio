@@ -32,7 +32,10 @@ function linkify(text: string): ReactNode[] {
         rel="noreferrer"
         className="break-all text-accent underline underline-offset-2"
       >
-        {part}
+        {/* Show web links without the protocol, "www." and trailing slash so they stay short. */}
+        {href.startsWith("http")
+          ? part.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
+          : part}
       </a>
     );
   });
@@ -325,7 +328,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
         // Stays mounted so it can animate; `inert` keeps the closed panel out of the tab order
         // and away from screen readers.
         inert={!open}
-        className={`fixed inset-0 z-50 flex h-dvh origin-bottom-right flex-col overflow-hidden bg-surface transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none sm:inset-auto sm:right-6 sm:bottom-24 sm:h-auto sm:max-h-[min(70vh,560px)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-line sm:shadow-2xl sm:shadow-terracotta/15 ${
+        className={`fixed inset-0 z-50 flex h-dvh origin-bottom-right flex-col overflow-hidden bg-surface transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none sm:inset-auto sm:right-6 sm:bottom-24 sm:h-auto sm:max-h-[min(75vh,620px)] sm:w-[440px] sm:rounded-2xl sm:border sm:border-line sm:shadow-2xl sm:shadow-terracotta/15 ${
           open
             ? "visible translate-y-0 scale-100 opacity-100"
             : "invisible translate-y-3 scale-95 opacity-0"
