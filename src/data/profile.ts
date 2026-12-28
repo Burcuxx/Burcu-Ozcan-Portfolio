@@ -234,36 +234,67 @@ export const education = [
   },
 ];
 
-export const certifications = [
-  { title: "React & Redux", place: "Udemy", year: "2025" },
-  { title: "JavaScript & Node.js", place: "Udemy", year: "2025" },
-  { title: "Tailwind CSS", place: "Master.dev", year: "2025" },
-  { title: "CSS Animations and Transitions", place: "Master.dev", year: "2025" },
-  { title: "Information Security (EU)", place: "iGaming Academy", year: "2024" },
-  { title: "GDPR", place: "iGaming Academy", year: "2024" },
-  { title: "RG Foundation Course", place: "iGaming Academy", year: "2024" },
-  { title: "AML/CTF Foundation Course", place: "iGaming Academy", year: "2024" },
-  { title: "Advanced Git", place: "Patika.dev", year: "2022" },
-  { title: "Bootstrap 4 from A to Z", place: "Udemy", year: "2021" },
-  { title: "User Experience 101", place: "Udemy", year: "2021" },
-  { title: "Self-Awareness Training", place: "Masters Training International", year: "2015" },
+export type CertCategory = "Engineering" | "Compliance" | "Communication";
+
+export const certifications: {
+  title: string;
+  place: string;
+  year: string;
+  category: CertCategory;
+}[] = [
+  { title: "React & Redux", category: "Engineering", place: "Udemy", year: "2025" },
+  { title: "JavaScript & Node.js", category: "Engineering", place: "Udemy", year: "2025" },
+  { title: "Tailwind CSS", category: "Engineering", place: "Master.dev", year: "2025" },
+  {
+    title: "CSS Animations and Transitions",
+    category: "Engineering",
+    place: "Master.dev",
+    year: "2025",
+  },
+  {
+    title: "Information Security (EU)",
+    category: "Compliance",
+    place: "iGaming Academy",
+    year: "2024",
+  },
+  { title: "GDPR", category: "Compliance", place: "iGaming Academy", year: "2024" },
+  { title: "RG Foundation Course", category: "Compliance", place: "iGaming Academy", year: "2024" },
+  {
+    title: "AML/CTF Foundation Course",
+    category: "Compliance",
+    place: "iGaming Academy",
+    year: "2024",
+  },
+  { title: "Advanced Git", category: "Engineering", place: "Patika.dev", year: "2022" },
+  { title: "Bootstrap 4 from A to Z", category: "Engineering", place: "Udemy", year: "2021" },
+  { title: "User Experience 101", category: "Engineering", place: "Udemy", year: "2021" },
+  {
+    title: "Self-Awareness Training",
+    category: "Communication",
+    place: "Masters Training International",
+    year: "2015",
+  },
   {
     title: "Information Security Awareness (ISO 27001)",
+    category: "Compliance",
     place: "Lostar Bilgi Güvenliği",
     year: "2015",
   },
   {
     title: "Accurate and Effective Speaking",
+    category: "Communication",
     place: "Sinerji Eğitim Yönetim Danışmanlığı",
     year: "2014",
   },
   {
     title: "Collaborative Relationship Management",
+    category: "Communication",
     place: "Sinerji Eğitim Yönetim Danışmanlığı",
     year: "2014",
   },
   {
     title: "Effective Presentation & Communication Skills",
+    category: "Communication",
     place: "Masters Training International",
     year: "2013",
   },
