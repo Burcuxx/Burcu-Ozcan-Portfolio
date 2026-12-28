@@ -241,8 +241,32 @@ export const certifications = [
   { title: "CSS Animations and Transitions", place: "Master.dev", year: "2025" },
   { title: "Information Security (EU)", place: "iGaming Academy", year: "2024" },
   { title: "GDPR", place: "iGaming Academy", year: "2024" },
+  { title: "RG Foundation Course", place: "iGaming Academy", year: "2024" },
+  { title: "AML/CTF Foundation Course", place: "iGaming Academy", year: "2024" },
   { title: "Advanced Git", place: "Patika.dev", year: "2022" },
+  { title: "Bootstrap 4 from A to Z", place: "Udemy", year: "2021" },
   { title: "User Experience 101", place: "Udemy", year: "2021" },
+  { title: "Self-Awareness Training", place: "Masters Training International", year: "2015" },
+  {
+    title: "Information Security Awareness (ISO 27001)",
+    place: "Lostar Bilgi Güvenliği",
+    year: "2015",
+  },
+  {
+    title: "Accurate and Effective Speaking",
+    place: "Sinerji Eğitim Yönetim Danışmanlığı",
+    year: "2014",
+  },
+  {
+    title: "Collaborative Relationship Management",
+    place: "Sinerji Eğitim Yönetim Danışmanlığı",
+    year: "2014",
+  },
+  {
+    title: "Effective Presentation & Communication Skills",
+    place: "Masters Training International",
+    year: "2013",
+  },
 ];
 
 export const languages = [

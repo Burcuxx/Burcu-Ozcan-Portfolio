@@ -19,6 +19,11 @@ import {
   websites,
 } from "@/data/profile";
 
+/** The newest certifications are listed openly; the rest sit behind "Show earlier". */
+const CERTS_SHOWN = 7;
+const recentCertifications = certifications.slice(0, CERTS_SHOWN);
+const earlierCertifications = certifications.slice(CERTS_SHOWN);
+
 const nav = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
@@ -301,7 +306,7 @@ export default function Home() {
 
             <Section id="certifications" title="Certifications">
               <ul className="divide-y divide-line">
-                {certifications.map((c) => (
+                {recentCertifications.map((c) => (
                   <li key={c.title} className="flex items-baseline justify-between gap-4 py-2.5">
                     <span>
                       {c.title} <span className="text-muted">· {c.place}</span>
@@ -310,6 +315,42 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              {/* Older certifications stay in the HTML but are folded away; no JavaScript needed. */}
+              {earlierCertifications.length > 0 && (
+                <details className="group">
+                  <summary className="mt-3 inline-flex cursor-pointer list-none items-center gap-1 font-medium text-accent underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">
+                      Show earlier ({earlierCertifications.length})
+                    </span>
+                    <span className="hidden group-open:inline">Show less</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="size-4 transition-transform group-open:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <ul className="mt-2 divide-y divide-line border-t border-line">
+                    {earlierCertifications.map((c) => (
+                      <li
+                        key={c.title}
+                        className="flex items-baseline justify-between gap-4 py-2.5"
+                      >
+                        <span>
+                          {c.title} <span className="text-muted">· {c.place}</span>
+                        </span>
+                        <span className="text-sm text-accent">{c.year}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </Section>
           </div>
         </div>
