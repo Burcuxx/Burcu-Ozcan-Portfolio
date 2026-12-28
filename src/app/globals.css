@@ -209,3 +209,15 @@ body {
 @theme inline {
   --color-bubble: var(--bubble);
 }
+
+/* Tailwind v4 resets buttons to the default cursor; show the hand on everything clickable. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+}
