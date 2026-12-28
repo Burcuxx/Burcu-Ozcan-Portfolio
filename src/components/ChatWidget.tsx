@@ -10,12 +10,20 @@ type Message = { role: "user" | "assistant"; content: string };
 const MAX_CHARS = 1000;
 const LOW_REMAINING = 3; // show the "questions left" note from this point down
 
-/** Turns URLs and email addresses in plain text into links. */
+/**
+ * Turns URLs, bare domains (such as ipekyol.com.tr) and email addresses in plain text into
+ * links. Trailing punctuation is left out of the link.
+ */
 function linkify(text: string): ReactNode[] {
-  const pattern = /(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g;
+  const pattern =
+    /(https?:\/\/[^\s]*[^\s.,;:!?)]|[\w.+-]+@[\w-]+\.[\w.-]*\w|(?<![\w@/.-])(?:[a-z0-9-]+\.)+(?:com\.tr|com|de)\b)/gi;
   return text.split(pattern).map((part, i) => {
     if (i % 2 === 0) return part;
-    const href = part.includes("@") && !part.startsWith("http") ? `mailto:${part}` : part;
+    const href = part.startsWith("http")
+      ? part
+      : part.includes("@")
+        ? `mailto:${part}`
+        : `https://${part}`;
     return (
       <a
         key={i}
@@ -370,7 +378,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
           <p className="font-serif text-xl text-rust">Ask about Burcu</p>
           <p className="text-xs text-muted">
             {canType
-              ? "Pick a question for an instant answer, or type your own. Typed questions are answered by an AI from Burcu's CV and it can make mistakes."
+              ? "Pick a question or type your own. Typed answers are AI-generated from Burcu's CV."
               : "Pick a question for an instant answer."}
           </p>
         </header>

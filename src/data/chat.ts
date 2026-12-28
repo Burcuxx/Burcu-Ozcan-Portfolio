@@ -10,26 +10,22 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "What does Burcu specialise in?",
     answer:
-      "Burcu is a Senior Frontend Developer and AI Engineer with over 10 years of experience in web development, including 7+ years specialising in frontend engineering. She specialises in React, Next.js, TypeScript and Tailwind CSS, with a strong focus on design systems, accessibility and performance.",
-  },
-  {
-    question: "Does she have AI engineering experience?",
-    answer:
-      "Yes, and it's growing fast. Burcu designed and built the AI assistant on this site: a Claude-powered chat that answers from her CV, running on a Cloudflare Worker that keeps the API key secret, streams answers and limits usage per visitor. She is now adding AI analysis to her ATS CV Checker.",
+      "Burcu is a Senior Frontend Developer and AI Engineer with over 10 years of experience in web development, including 7+ years in frontend engineering. Her core stack is React, Next.js, TypeScript and Tailwind CSS, with a strong focus on design systems, accessibility and performance.",
   },
   {
     question: "Which projects can I see live?",
     answer: [
-      "A few you can open right now:",
-      "• ATS CV Checker: https://burcuxx.github.io/ats-checker/",
+      "Live sites she built the frontend for:",
+      "• Ipekyol: https://www.ipekyol.com.tr/",
+      "• New Balance: https://www.newbalance.com.tr/",
+      "• Sporthink: https://www.sporthink.com.tr/",
       "• Maximum: https://www.maximum.com.tr/",
       "• Monster Notebook: https://www.monsternotebook.de/",
-      "She also built the frontends of e-commerce sites such as ipekyol.com.tr, newbalance.com.tr and sporthink.com.tr.",
     ].join("\n"),
   },
   {
     question: "Is she open to new roles?",
-    answer: `Yes. Burcu is open to new frontend and AI roles. She is based in ${profile.location} and works on-site or hybrid in Malta or remotely worldwide, and she is open to discussing relocation for the right role. She works in Turkish and English.`,
+    answer: `Yes. Burcu is open to new frontend and AI roles. She is based in ${profile.location}, works on-site, hybrid or remotely worldwide, and is open to discussing relocation for the right role. She works in Turkish and English.`,
   },
   {
     question: "What is her tech stack?",
@@ -37,6 +33,9 @@ export const faq: { question: string; answer: string }[] = [
       "• Frontend: React, Next.js, TypeScript, JavaScript, HTML5, CSS3",
       "• Styling: Tailwind CSS, Sass (SCSS), Bootstrap, shadcn/ui, Material UI",
       "• APIs & CMS: REST, GraphQL, Directus, ASP.NET Razor, WordPress, OpenCart",
+      "• Testing: Jest, Playwright",
+      "• Design systems: design tokens, multi-brand theming, shared UI libraries",
+      "• AI: Claude API, Cursor, GitHub Copilot, ChatGPT",
       "• Tools: Git, Nx monorepo, Figma, Lighthouse, Jira, Azure Boards",
     ].join("\n"),
   },
@@ -60,7 +59,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Does she have e-commerce experience?",
     answer:
-      "Yes, a lot. At Proj-e she built the frontend for 20+ projects, many of them mobile-first online stores built with pure JavaScript, Bootstrap and Sass on an ASP.NET and C# backend. She rendered product and order data with Razor and connected the frontend to REST APIs. At Innevera Interactive, e-commerce made up 60% of her projects. Live examples include ipekyol.com.tr, newbalance.com.tr and sporthink.com.tr.",
+      "Yes. At Proj-e she built the frontend for 20+ projects, many of them mobile-first online stores on an ASP.NET and C# backend, using JavaScript, Bootstrap, Sass and Razor with REST APIs. Live examples include ipekyol.com.tr, newbalance.com.tr and sporthink.com.tr.",
   },
   {
     question: "How does she work with designers?",
@@ -84,8 +83,7 @@ export const faq: { question: string; answer: string }[] = [
   },
   {
     question: "Does she use AI tools?",
-    answer:
-      "Yes. Burcu uses Cursor, GitHub Copilot, Claude and ChatGPT in her daily workflow, and she builds with LLMs too: this site's assistant runs on the Claude API.",
+    answer: "Yes. Cursor, GitHub Copilot, Claude and ChatGPT are part of her daily workflow.",
   },
   {
     question: "What is her education?",
