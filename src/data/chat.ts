@@ -10,7 +10,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "What does Burcu specialise in?",
     answer:
-      "Burcu is a Senior Frontend Developer and AI Engineer with over 10 years of experience in web development, including 7+ years in frontend engineering. Her core stack is React, Next.js, TypeScript and Tailwind CSS, with a strong focus on design systems, accessibility and performance.",
+      "Burcu is a Senior Frontend Developer with over 10 years of experience in web development, including 7+ years in frontend engineering. Her core stack is React, Next.js, TypeScript and Tailwind CSS, with a strong focus on design systems, accessibility and performance.",
   },
   {
     question: "Which projects can I see live?",
@@ -33,7 +33,7 @@ export const faq: { question: string; answer: string }[] = [
       "• Frontend: React, Next.js, TypeScript, JavaScript, HTML5, CSS3",
       "• Styling: Tailwind CSS, Sass (SCSS), Bootstrap, shadcn/ui, Material UI",
       "• APIs & CMS: REST, GraphQL, Directus, ASP.NET Razor, WordPress, OpenCart",
-      "• Testing: Jest, Playwright",
+      "• Testing: Jest",
       "• Design systems: design tokens, multi-brand theming, shared UI libraries",
       "• AI: Claude API, Cursor, GitHub Copilot, ChatGPT",
       "• Tools: Git, Nx monorepo, Figma, Lighthouse, Jira, Azure Boards",

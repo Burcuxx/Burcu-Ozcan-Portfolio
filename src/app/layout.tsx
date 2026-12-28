@@ -17,9 +17,9 @@ const lexend = Lexend({
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export const metadata: Metadata = {
-  title: "Burcu Ozcan — Senior Frontend Developer | AI Engineer",
+  title: "Burcu Ozcan — Senior Frontend Developer",
   description:
-    "Portfolio of Burcu Ozcan, a Senior Frontend Developer and AI Engineer in Malta working with React, Next.js, TypeScript, Tailwind CSS and LLMs.",
+    "Portfolio of Burcu Ozcan, a Senior Frontend Developer in Malta working with React, Next.js, TypeScript, Tailwind CSS and LLMs.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,6 @@
 export const profile = {
   name: "Burcu Ozcan",
-  title: "Senior Frontend Developer | AI Engineer",
+  title: "Senior Frontend Developer",
   location: "Gżira, Malta",
   availability:
     "On-site or hybrid in Malta, remote worldwide, and open to discussing relocation for the right role.",
@@ -8,7 +8,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/bkozcan",
   github: "https://github.com/Burcuxx",
   summary: [
-    "I'm a Senior Frontend Developer and AI Engineer with over 10 years of experience in web development, including 7+ years specialising in frontend engineering.",
+    "I'm a Senior Frontend Developer with over 10 years of experience in web development, including 7+ years specialising in frontend engineering.",
     "In my most recent role at United Remote, I developed features for multiple iGaming brands using a shared design system. Previously, at Proj-e Software Company, I delivered more than 20 large-scale web projects, including e-commerce platforms for brands such as New Balance, Ipekyol and Sporthink.",
     "Beyond frontend development, I build AI-powered applications, including the AI assistant on this website and my ATS CV Checker.",
     "I'm comfortable taking ownership of features from concept to release, working closely with design, product and backend teams. I value clean, maintainable solutions and continuously look for ways to broaden my technical expertise.",
@@ -40,7 +40,6 @@ export const skills: { group: string; items: string[] }[] = [
       "Technical SEO",
       "Responsive design",
       "Jest",
-      "Playwright",
     ],
   },
   {
@@ -196,7 +195,7 @@ export const projects: Project[] = [
     kind: "Web tool",
     description:
       "A free, fully client-side tool that checks whether a CV is ATS-friendly. It parses PDF, DOCX and TXT (including two-column layouts), scores format, structure and content, lists prioritised fixes and matches the CV against a job posting. AI-powered feedback is in progress.",
-    tags: ["HTML", "CSS", "Vanilla JS", "pdf.js", "mammoth.js", "Playwright"],
+    tags: ["HTML", "CSS", "Vanilla JS", "pdf.js", "mammoth.js"],
     href: "https://burcuxx.github.io/ats-checker/",
   },
   {
