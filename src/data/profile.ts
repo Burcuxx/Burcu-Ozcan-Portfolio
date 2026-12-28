@@ -214,21 +214,14 @@ export const projects: Project[] = [
       "A browser extension that brings artworks from the Pera Museum collection into every new tab.",
     tags: ["JavaScript", "Chrome Extensions"],
   },
-  {
-    name: "Maximum",
-    kind: "Website",
-    description:
-      "The website of Maximum, one of Turkey's largest credit card programmes. I built the responsive interface with Bootstrap, SCSS and pure JavaScript.",
-    tags: ["Bootstrap", "SCSS", "Vanilla JS", "Responsive"],
-    href: "https://www.maximum.com.tr/",
-  },
 ];
 
 export const websites = [
   "monsternotebook.de",
-  "ukinox.com.tr",
-  "hyplit.com",
-  "konyalisaat.com.tr",
+  "ipekyol.com.tr",
+  "newbalance.com.tr",
+  "sporthink.com.tr",
+  "maximum.com.tr",
   "faiksonmez.com",
 ];
 
