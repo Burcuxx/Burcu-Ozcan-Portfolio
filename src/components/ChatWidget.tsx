@@ -30,7 +30,7 @@ function linkify(text: string): ReactNode[] {
         href={href}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel="noreferrer"
-        className="break-all text-accent underline underline-offset-2"
+        className="break-words text-accent underline underline-offset-2"
       >
         {/* Show web links without the protocol, "www." and trailing slash so they stay short. */}
         {href.startsWith("http")
@@ -334,13 +334,13 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
             : "invisible translate-y-3 scale-95 opacity-0"
         }`}
       >
-        <header className="relative bg-peach px-4 py-3 pr-24">
+        <header className="relative bg-peach px-4 py-3 pr-28 sm:pr-24">
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close chat"
             title="Close"
-            className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-accent transition hover:bg-terracotta/10"
+            className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full text-accent transition hover:bg-terracotta/10 sm:top-3 sm:right-3 sm:size-8"
           >
             <svg
               viewBox="0 0 24 24"
@@ -361,7 +361,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
               disabled={busy}
               aria-label="Start over"
               title="Start over"
-              className="absolute top-3 right-12 grid size-8 place-items-center rounded-full text-accent transition hover:bg-terracotta/10 disabled:opacity-40"
+              className="absolute top-1.5 right-12 grid size-11 place-items-center rounded-full text-accent transition hover:bg-terracotta/10 disabled:opacity-40 sm:top-3 sm:size-8"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -379,11 +379,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
             </button>
           )}
           <p className="font-serif text-xl text-rust">Ask about Burcu</p>
-          <p className="text-xs text-muted">
-            {canType
-              ? "Pick a question or type your own. Typed answers are AI-generated from Burcu's CV."
-              : "Pick a question for an instant answer."}
-          </p>
+          {!canType && <p className="text-xs text-muted">Pick a question for an instant answer.</p>}
         </header>
 
         <div
@@ -398,7 +394,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
             <div>
               <p className="text-sm text-muted">
                 {canType
-                  ? "Hi! Ask me anything about Burcu's experience, skills or projects."
+                  ? "Hi! Pick a question below or type your own about Burcu's experience, skills or projects."
                   : "Hi! Pick a question about Burcu's experience, skills or projects."}
               </p>
               {suggestionButtons(false)}
@@ -408,13 +404,23 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
               {messages.map((m, i) => (
                 <div
                   key={i}
-                  className={m.role === "user" ? "flex justify-end" : "flex justify-start"}
+                  className={m.role === "user" ? "flex justify-end" : "flex items-end gap-2"}
                 >
+                  {m.role === "assistant" && (
+                    <span
+                      aria-hidden="true"
+                      className="grid size-7 shrink-0 place-items-center rounded-full bg-bubble text-accent"
+                    >
+                      <svg viewBox="0 0 24 24" className="size-3" fill="currentColor">
+                        <path d="M12 3l9 9-9 9-9-9z" />
+                      </svg>
+                    </span>
+                  )}
                   <p
                     className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap ${
                       m.role === "user"
-                        ? "bg-terracotta text-on-terracotta"
-                        : "bg-peach text-foreground"
+                        ? "rounded-br-sm bg-terracotta text-on-terracotta"
+                        : "rounded-bl-sm bg-bubble text-foreground"
                     }`}
                   >
                     {m.role === "assistant" && m.content
@@ -456,7 +462,10 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
               </p>
             )}
 
-            <form onSubmit={onSubmit} className="flex items-end gap-2 border-t border-line p-3">
+            <form
+              onSubmit={onSubmit}
+              className="flex items-end gap-2 border-t border-line px-3 pt-3 pb-2"
+            >
               <label htmlFor="chat-input" className="sr-only">
                 Your question
               </label>
@@ -481,7 +490,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
                 type="submit"
                 disabled={busy || limitReached || !input.trim()}
                 aria-label="Send"
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-terracotta text-on-terracotta transition hover:brightness-110 disabled:opacity-40"
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-terracotta text-on-terracotta transition hover:brightness-110 disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:hover:brightness-100"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -497,6 +506,9 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
                 </svg>
               </button>
             </form>
+            <p className="px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center text-[11px] text-muted">
+              Typed answers are AI-generated from Burcu&apos;s CV.
+            </p>
           </>
         )}
       </section>

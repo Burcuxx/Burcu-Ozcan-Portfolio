@@ -193,3 +193,19 @@ body {
     display: none;
   }
 }
+
+/* Assistant chat bubble: a touch lighter than the panel in dark mode so answers stand out. */
+:root {
+  --bubble: #f6e6d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bubble: #3b2a22;
+  }
+}
+:root[data-theme="dark"] {
+  --bubble: #3b2a22;
+}
+@theme inline {
+  --color-bubble: var(--bubble);
+}
