@@ -335,8 +335,7 @@ export default function Home() {
           <div className="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6">
             <h2 className="font-serif text-4xl text-rust sm:text-5xl">Let&apos;s work together</h2>
             <p className="mx-auto mt-4 max-w-xl text-muted">
-              Open to frontend roles and freelance projects. The fastest way to reach me is by
-              email.
+              Open to new roles. The fastest way to reach me is by email.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
