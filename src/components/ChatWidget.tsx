@@ -9,6 +9,7 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const MAX_CHARS = 1000;
 const LOW_REMAINING = 3; // show the "questions left" note from this point down
+const QUESTION_GAP = 16; // space above the newest question, in pixels
 
 /**
  * Turns URLs, bare domains (such as ipekyol.com.tr) and email addresses in plain text into
@@ -56,15 +57,21 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
   const [showAll, setShowAll] = useState(false); // all suggested questions, not just the first few
   const [teaser, setTeaser] = useState(false); // small greeting bubble above the launcher
   const listRef = useRef<HTMLDivElement>(null);
+  const questionRef = useRef<HTMLDivElement>(null); // the newest question
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   const asked = new Set(messages.filter((m) => m.role === "user").map((m) => m.content));
   const suggestions = faq.filter((item) => !asked.has(item.question));
+  const lastQuestion = messages.findLastIndex((m) => m.role === "user");
 
-  // Keep the newest message in view while an answer streams in.
+  // Bring the newest question to the top, so its answer is always readable from the start.
+  // Scrolling to the bottom would hide the start of long answers behind the suggestions.
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+    const list = listRef.current;
+    const question = questionRef.current;
+    if (!list || !question) return;
+    list.scrollTo({ top: question.offsetTop - list.offsetTop - QUESTION_GAP });
   }, [messages]);
 
   useEffect(() => {
@@ -141,6 +148,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
   /** Suggested questions are answered instantly from pre-written text: no AI call, no quota. */
   function askSuggested(item: (typeof faq)[number]) {
     if (busy) return;
+    setShowAll(false);
     setMessages((prev) => [
       ...prev,
       { role: "user", content: item.question },
@@ -404,6 +412,7 @@ export function ChatWidget({ apiUrl }: { apiUrl: string }) {
               {messages.map((m, i) => (
                 <div
                   key={i}
+                  ref={i === lastQuestion ? questionRef : undefined}
                   className={m.role === "user" ? "flex justify-end" : "flex items-end gap-2"}
                 >
                   {m.role === "assistant" && (

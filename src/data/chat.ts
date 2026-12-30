@@ -74,7 +74,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "How does she work in a team?",
     answer:
-      "She works with design, product and backend teams in Agile (Scrum) sprints, takes part in code reviews and writes technical documentation. She has also delivered Waterfall projects and uses Jira and Azure Boards.",
+      "She works with design, product and backend teams in Scrum sprints and takes part in code reviews. She has taken client briefs, presented demos and led frontend stand-ups when leads were unavailable. She communicates clearly with both technical and non-technical people.",
   },
   {
     question: "What is the ATS CV Checker?",
@@ -83,7 +83,8 @@ export const faq: { question: string; answer: string }[] = [
   },
   {
     question: "Does she use AI tools?",
-    answer: "Yes. Cursor, GitHub Copilot, Claude and ChatGPT are part of her daily workflow.",
+    answer:
+      "Yes, and she builds with AI too. She made this assistant with the Claude API and is developing a CV tailoring tool with LangGraph. Cursor, GitHub Copilot, Claude and ChatGPT are part of her daily workflow.",
   },
   {
     question: "What is her education?",
