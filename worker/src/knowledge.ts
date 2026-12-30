@@ -17,7 +17,7 @@ export const KNOWLEDGE = [
   `# ${profile.name} — ${profile.title}`,
   `Location: ${profile.location}. Languages: ${languages.map((l) => `${l.name} (${l.level})`).join(", ")}.`,
   `Contact: email ${profile.email} · LinkedIn ${profile.linkedin} · GitHub ${profile.github}`,
-  "Open to new frontend and AI roles.",
+  "Open to new roles.",
   `Work arrangements: ${profile.availability}`,
 
   "## Summary (in Burcu's own words, first person)",

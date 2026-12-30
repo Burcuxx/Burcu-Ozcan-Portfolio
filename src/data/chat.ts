@@ -25,7 +25,7 @@ export const faq: { question: string; answer: string }[] = [
   },
   {
     question: "Is she open to new roles?",
-    answer: `Yes. Burcu is open to new frontend and AI roles. She is based in ${profile.location}, works on-site, hybrid or remotely worldwide, and is open to discussing relocation for the right role. She works in Turkish and English.`,
+    answer: `Yes. Burcu is open to new roles. She is based in ${profile.location}, works on-site, hybrid or remotely worldwide, and is open to discussing relocation for the right role. She works in Turkish and English.`,
   },
   {
     question: "What is her tech stack?",
